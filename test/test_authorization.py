@@ -1,6 +1,8 @@
 from playwright.sync_api import sync_playwright, expect
+import pytest
 
-
+@pytest.mark.regression
+@pytest.mark.authorization
 def test_wrong_email_or_password_authorization():  # Создаем тестовую функцию
     # Все остальные действия остаются без изменений
     with sync_playwright() as playwright:
@@ -22,4 +24,3 @@ def test_wrong_email_or_password_authorization():  # Создаем тестов
         expect(wrong_email_or_password_alert).to_be_visible()
         expect(wrong_email_or_password_alert).to_have_text("Wrong email or password")
 
-        # Также убрали sleep
