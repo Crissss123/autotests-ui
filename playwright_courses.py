@@ -36,7 +36,7 @@ with sync_playwright() as playwright:
     expect(result).to_be_visible()
 
     result_text = page.get_by_test_id('courses-list-empty-view-description-text')
-    expect(result_text).to_have_text("Results from the load test pipeline will be displayed here")
+    expect(result_text).to_have_text("Results from the load tests pipeline will be displayed here")
     expect(result_text).to_be_visible()
 
     page.wait_for_timeout(5000)
