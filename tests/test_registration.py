@@ -12,6 +12,6 @@ def test_successful_registration(registration_page: RegistrationPage,dashboard_p
         registration_page.registration_form_component.fill(email=email,username=username,password=password)
         registration_page.registration_form_component.check_visible(email=email, username=username, password=password)
         registration_page.click_login_button()
-        dashboard_page.dashboard_toolbar.check_visible()
+        dashboard_page.dashboard_toolbar_view.check_visible(title='Dashboard')
 
 
