@@ -3,7 +3,7 @@ from playwright.sync_api import Locator, expect
 from elements.base_element import BaseElement
 
 
-class Input(BaseElement):
+class InputText(BaseElement):
     def get_locator(self, nth: int = 0, **kwargs) -> Locator:
         return super().get_locator(nth, **kwargs).locator('input')
 

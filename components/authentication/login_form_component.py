@@ -1,14 +1,14 @@
 from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
-from elements.input import Input
+from elements.input import InputText
 
 class LoginFormComponent(BaseComponent):
     def __init__(self, page: Page):
         super().__init__(page)
 
-        self.email_input = Input(page, 'login-form-email-input','Email')
-        self.password_input = Input(page,'login-form-password-input','Password')
+        self.email_input = InputText(page, 'login-form-email-input','Email')
+        self.password_input = InputText(page,'login-form-password-input','Password')
 
     def fill(self, email: str, password: str):
         self.email_input.fill(email)

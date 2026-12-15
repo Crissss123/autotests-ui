@@ -5,6 +5,8 @@ from components.navigation.sidebar_component import SidebarComponent
 from components.navigation.navbar_component import NavbarComponent
 from components.views.empty_view_component import EmptyViewComponent
 from components.courses.courses_list_toolbar_view_component import CoursesListToolbarViewComponent
+from components.courses.course_view_menu_component import CourseViewMenuComponent
+
 
 class CoursesListPage(BasePage):
     def __init__(self, page: Page):
@@ -16,6 +18,7 @@ class CoursesListPage(BasePage):
         self.sidebar = SidebarComponent(page)
         self.navbar = NavbarComponent(page)
         self.toolbar_view = CoursesListToolbarViewComponent(page)
+        self.courses_edit = CourseViewMenuComponent(page)
 
     def check_visible_empty_view(self):
         self.empty_view.check_visible(

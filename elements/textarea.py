@@ -4,13 +4,13 @@ from elements.base_element import BaseElement
 
 
 class TextArea(BaseElement):
-    def get_locator(self, nth:int = 0, **kwards) -> Locator:
-        return super().get_locator(nth, **kwards).locator('textarea').first
+    def get_locator(self, nth:int = 0, **kwargs) -> Locator:
+        return super().get_locator(nth, **kwargs).locator('textarea').first
 
-    def fill(self, value: str, nth:int = 0,**kwards):
-        locator = self.get_locator(nth, **kwards)
+    def fill(self, value: str, nth:int = 0,**kwargs):
+        locator = self.get_locator(nth, **kwargs)
         locator.fill(value)
 
-    def check_have_value(self, value, nth:int = 0,**kwards):
-        locator = self.get_locator(nth, **kwards)
+    def check_have_value(self, value, nth:int = 0,**kwargs):
+        locator = self.get_locator(nth, **kwargs)
         expect(locator).to_have_value(value)
