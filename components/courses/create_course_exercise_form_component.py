@@ -1,7 +1,7 @@
 from playwright.sync_api import Page,expect
 from components.base_component import BaseComponent
 from elements.button import Button
-from elements.input import InputText
+from elements.input import Input
 from elements.text import Text
 
 class CreateCourseExerciseFormComponent(BaseComponent):
@@ -12,8 +12,8 @@ class CreateCourseExerciseFormComponent(BaseComponent):
             page, 'create-course-exercise-{index}-box-toolbar-delete-exercise-button', 'Delete exercise'
         )
         self.subtitle = Text(page, 'create-course-exercise-{index}-box-toolbar-subtitle-text', 'Exercise subtitle')
-        self.title_input = InputText(page, 'create-course-exercise-form-title-{index}-input', 'Title')
-        self.description_input = InputText(page, 'create-course-exercise-form-description-{index}-input', 'Description')
+        self.title_input = Input(page, 'create-course-exercise-form-title-{index}-input', 'Title')
+        self.description_input = Input(page, 'create-course-exercise-form-description-{index}-input', 'Description')
 
     def click_delete_exercise_button(self, index: int):
         self.delete_exercise_button.click(index=index)

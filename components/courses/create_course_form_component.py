@@ -1,17 +1,17 @@
 from playwright.sync_api import Page, expect
 from components.base_component import BaseComponent
 from elements.textarea import TextArea
-from elements.input import InputText
+from elements.input import Input
 
 class CreateCourseFormComponent(BaseComponent):
     def __init__(self, page: Page):
         super().__init__(page)
 
-        self.title_input = InputText(page,'create-course-form-title-input','Title')
-        self.estimated_time_input = InputText(page,'create-course-form-estimated-time-input','Estimated Time')
+        self.title_input = Input(page,'create-course-form-title-input','Title')
+        self.estimated_time_input = Input(page,'create-course-form-estimated-time-input','Estimated Time')
         self.description_textarea = TextArea(page,'create-course-form-description-input','Description_textarea')
-        self.max_score_input = InputText(page, 'create-course-form-max-score-input','Max_score')
-        self.min_score_input = InputText(page,'create-course-form-min-score-input','Min_score')
+        self.max_score_input = Input(page, 'create-course-form-max-score-input','Max_score')
+        self.min_score_input = Input(page,'create-course-form-min-score-input','Min_score')
 
     def fill(self, title, estimated_time, description, max_score, min_score):
         self.title_input.fill(title)
