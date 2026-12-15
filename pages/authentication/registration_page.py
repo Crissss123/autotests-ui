@@ -12,13 +12,13 @@ class RegistrationPage(BasePage):
         self.registration_form_component = RegistrationFormComponent(page)
 
         self.registration_button = Button(page, 'registration-page-registration-button', 'Registration')
-        self.login_link = Link(page, 'registration-page-login-link','Link')
+        self.registration_link = Link(page, 'registration-page-login-link','Link')
 
-    def click_login_button(self):
+    def click_registration_button(self):
         self.registration_button.click()
 
     def click_registration_link(self):
-        self.login_link.click()
+        self.registration_link.click()
 
 
 
