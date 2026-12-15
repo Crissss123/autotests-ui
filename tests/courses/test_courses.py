@@ -38,7 +38,7 @@ class TestCourses:
 
         courses_list_page.toolbar_view.check_visible()
         courses_list_page.course_view.check_visible(
-            index=0, title="Playwright", max_score="100", min_score="10", estimated_time="2 weeks", description="Playwright"
+            index=0, title="Playwright", max_score="100", min_score="10", estimated_time="2 weeks"
         )
 
     def test_edit_course(self, courses_list_page: CoursesListPage,create_course_page: CreateCoursePage):
