@@ -2,6 +2,8 @@ from playwright.sync_api import Page, expect
 from components.base_component import BaseComponent
 from elements.textarea import TextArea
 from elements.input import Input
+import allure
+
 
 class CreateCourseFormComponent(BaseComponent):
     def __init__(self, page: Page):
@@ -13,6 +15,7 @@ class CreateCourseFormComponent(BaseComponent):
         self.max_score_input = Input(page, 'create-course-form-max-score-input','Max_score')
         self.min_score_input = Input(page,'create-course-form-min-score-input','Min_score')
 
+    @allure.step("Create course form component")
     def fill(self, title, estimated_time, description, max_score, min_score):
         self.title_input.fill(title)
         self.title_input.check_have_value(title)
@@ -29,6 +32,7 @@ class CreateCourseFormComponent(BaseComponent):
         self.min_score_input.fill(min_score)
         self.min_score_input.check_have_value(min_score)
 
+    @allure.step("Check visible course form component")
     def check_visible(self, title, estimated_time, description, max_score, min_score):
         self.title_input.check_visible()
         self.title_input.check_have_value(title)
