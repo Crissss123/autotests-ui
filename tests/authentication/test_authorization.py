@@ -1,5 +1,6 @@
 import allure
 import pytest
+from config import settings
 from tools.allure.tags import AllureTag
 from allure_commons.types import Severity
 from pages.authentication.login_page import LoginPage
@@ -9,6 +10,8 @@ from tools.allure.epics import AllureEpic
 from tools.allure.features import AllureFeature
 from tools.allure.stories import AllureStory
 from tools.allure.tags import AllureTag
+from tools.routes import AppRoute
+
 
 @pytest.mark.regression
 @pytest.mark.authorization
@@ -47,14 +50,13 @@ class TestAuthorization:
             dashboard_page: DashboardPage,
             registration_page: RegistrationPage
     ):
-        registration_page.visit(
-            "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration")
+        registration_page.visit(AppRoute.REGISTRATION)
         registration_page.registration_form_component.fill(email="user.name@gmail.com", username="username",
                                                            password="password")
         registration_page.click_registration_button()
 
         dashboard_page.dashboard_toolbar_view.check_visible()
-        dashboard_page.navbar.check_visible("username")
+        dashboard_page.navbar.check_visible(settings.test_user.username)
         dashboard_page.sidebar.check_visible()
         dashboard_page.sidebar.click_logout()
 
@@ -62,7 +64,7 @@ class TestAuthorization:
         login_page.click_login_button()
 
         dashboard_page.dashboard_toolbar_view.check_visible()
-        dashboard_page.navbar.check_visible("username")
+        dashboard_page.navbar.check_visible(settings.test_user.username)
         dashboard_page.sidebar.check_visible()
 
     @allure.tag(AllureTag.NAVIGATION)
@@ -73,7 +75,7 @@ class TestAuthorization:
             login_page: LoginPage,
             registration_page: RegistrationPage
     ):
-        login_page.visit("https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login")
+        login_page.visit(AppRoute.LOGIN)
         login_page.click_registration_link()
 
         registration_page.registration_form_component.check_visible(email="", username="", password="")
