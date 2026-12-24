@@ -26,6 +26,7 @@ from tools.routes import AppRoute
 @allure.sub_suite(AllureStory.REGISTRATION)
 @allure.parent_suite(AllureEpic.LMS)
 class TestRegistration:
+    @pytest.mark.xdist_group(name="authorization-group")
     @allure.title("Registration with correct email, username and password")
     @allure.severity(Severity.CRITICAL)
     def test_successful_registration(self, dashboard_page: DashboardPage, registration_page: RegistrationPage):
