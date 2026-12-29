@@ -55,15 +55,6 @@ jobs:
           allure_results: allure-results  # Указываем каталог с результатами тестов
           allure_history: allure-history  # Указываем каталог для истории отчётов Allure
 
-      - name: Debug report files
-        if: always()
-        run: |
-          echo "--- report ---"
-          ls -la allure-report
-          echo "--- publish dir ---"
-          ls -la allure-history allure-history/${{ github.run_number }}
-          echo "--- gitignore ---"
-          cat allure-history/.gitignore || echo "no .gitignore"
 
       # 7. Шаг для деплоя отчёта Allure на GitHub Pages, чтобы его можно было просматривать в браузере
       - name: Deploy report to Github Pages
